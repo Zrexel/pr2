@@ -1,0 +1,23 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:pr2.ViewModels"
+        x:Class="pr2.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="Калькулятор" Width="350" Height="250">
+
+    <StackPanel Margin="20" Spacing="15">
+        <TextBlock Text="Введіть вираз:" FontWeight="SemiBold"/>
+        
+        <TextBox Text="{Binding Input}" Watermark="Наприклад: 5+10"/> 
+
+        <Button Content="Обчислити" Command="{Binding OnCalculate}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
+
+        <StackPanel Orientation="Horizontal" Spacing="10">
+            <TextBlock Text="Результат:"/>
+            <TextBlock Text="{Binding ResultText}" FontWeight="Bold" Margin="5,0,0,0"/> 
+        </StackPanel>
+
+        <TextBlock Text="{Binding ErrorMessage}" Foreground="Red" TextWrapping="Wrap"/>
+    </StackPanel>
+    
+</Window>
